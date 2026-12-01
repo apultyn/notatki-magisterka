@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "SEM_2/TDA596/lectures/4_coordination.md",
+                "file": "SEM_2/TDA596/lab-notes/lab-3.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "4_coordination"
+              "title": "lab-3"
             }
           }
         ]
@@ -189,10 +189,10 @@
       "bases:Stwórz nową bazę danych": false
     }
   },
-  "active": "9098b61b1b85969f",
+  "active": "161bc08967ac052d",
   "lastOpenFiles": [
-    "SEM_2/TDA596/organisation.md",
     "SEM_2/TDA596/lectures/4_coordination.md",
+    "SEM_2/TDA596/organisation.md",
     "Pasted image 20261130114328.png",
     "SEM_2/CYPR/scenariusz.md",
     "SEM_2/CYPR/call-6-11-2026.md",

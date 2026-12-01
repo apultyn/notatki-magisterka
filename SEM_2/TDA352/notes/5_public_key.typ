@@ -39,6 +39,7 @@ Group is a pair $(bb(G), star)$ where:
 - *cyclic group* - group that has a generator
 - *commutative* or *abelian* group - if for all $g, h in bb(G) quad g star h = h star g$
 - *order of a group* - number of elements of the group, denoted as $"ord"(bb(G))$ or $|bb(G)|$
+  - for group $Z_q$ we have $|bb(G)| = phi(q)$
 - *order of an element* - smallest positive integer $d$ such that:
   $
     underbrace(h star h star dots.c star h, d "times") = e
