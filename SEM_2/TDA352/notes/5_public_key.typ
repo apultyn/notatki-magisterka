@@ -1,8 +1,6 @@
-= Public Key Cryptography
+= Key exchange protocols
 
-== Key exchange protocols
-
-=== Simple solution
+== Simple solution
 
 - Alice chooses two random numbers: $g$ and $a$
 - Alice caclulates $A = g^a$ and sends both $(g, A)$ to Bob
@@ -115,3 +113,40 @@ $forall h in bb(G) quad "ord"(h) "divides" "ord"(bb(G))$
 - everyone calculates their keys analogically
 - in that way, adversary has a pair of keys, one for Alice, one for Bob
 - Alice and Bob doesn't share the same key
+
+== Security of DH
+
+- assumptions:
+  - $bb(G)$ - group on which DH is defined
+  - $q$ - order of a group (amount of elements in a group)
+    - $q$ is a $n$-bit long prime number
+  - $g$ - generator of $bb(G)$
+- *Discrete Logarithm problem (DL)*
+  - basically, having $g$ as a generator of a group, it should be really hard to find a $a$ number such as $A = g^a$
+  - computing $a = log_2(A)$ should be hard
+  - it is not proven but we have years of experience
+  - it's not post-quantum secure
+
+== Computational Diffie-Hellman (CDH)
+
+- problem with classic approach is since $A$ and $B$ are public values, adversary can calculate the key $K = g^(a b)$ from $A = g^a$ and $B = g^b$
+- this algorithm adds another security notion - previously mentioned computation should be computationally infeasible to do
+- *CDH problem*
+  - given all previous assumptions, the problem is to compute the element $K = g^(a, b) in bb(G)$
+
+== Decisional Diffie-Hellman (DDH)
+
+- problem of distinguishing genuine Diffie-Hellman shared key from random group element
+- *DDH problem*
+  - $bb(G)$ - cyclic group of prime order $q$
+  - $q$ - large prime with $log_2(q) = n$
+  - $g$ - generator of group
+  - we have elements $A = g^a$, $B = g^b$, $C in bb(G)$
+  - the problem is to determine whether $C = g^(a b)$ or $C$ is a independently and uniformly random element of $bb(G)$
+- sort of security game:
+  - challenger chooses $b$:
+    - $b = 0 arrow.r T = g^(x y)$
+    - $b = 1 arrow.r T = g^z$
+  - challenger sends $(g, g^x, g^y, T)$
+  - adversary must guess is $T = g^(x y)$
+

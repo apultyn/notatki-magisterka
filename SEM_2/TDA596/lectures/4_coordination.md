@@ -1,0 +1,32 @@
+# Coordination
+## Clocks
+- $C_p(t)$ - time reported by machine $p$ with true reference time is $t$
+- **precision** - difference between machines, seeked by internal synchronisaiton: $$\forall p, q, t \quad |C_p(t) - C_q(t)| \leq \pi $$
+- **accuracy** - difference between machine and external reference, seeked by external synchronisation: $$ \forall p, t \quad |C_p(t) - t| \leq \alpha$$
+- **offset** - difference in clock readings at an instant
+- **drift rate** - describes how quickly the error changes
+- **NTP synchronization**: 
+	- calculating offset: ![[Pasted image 20261130114328.png]]
+	- gathering several offests and delays and prefers the offset with smallest delay
+- **RBS synchronization** 
+	- *Reference Broadcast Synchronisation*
+	- comparing receivers of one big broadcast
+## Logical time
+- **happened-before relation** - $a \to b$
+	- earlier events in one process precede later events
+	- message send precedes it's receive
+	- precedence is transative
+- if neither $a \to b$ or $b \to a$ then the events are **concurrent**
+- **Lamport scalar clocks**
+	- each process $i$ has integer counter $C_i$
+	- before each local or send event it increments the counter
+	- message carries the timestamp of send event
+	- receiver sets it's counter to $\max(C_i, s) + 1$ before delivering message to application
+	- synchronisation mechanism - compare first logical timestamp, then process ID
+- **Lamport mutual exclusion algorithm**
+	- process has a queue of requests ordered by (timestamp, process ID)
+	- requester adds it's own request and sends it to every other process
+	- each receiver queues the request and returns timestamped ACK
+	- requester enters critical section only if it's own request is first and received suitable evidence from every other process
+	- when leaving it multicasts release so everyone removes it from their list
+	- $3(N-1)$ messages per critical-section use
