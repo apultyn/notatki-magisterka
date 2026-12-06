@@ -24,7 +24,9 @@ Your task is to generate a **comprehensive, well-structured PDF study guide** ba
 - Keep related concepts together and use clear subsection headings.
 - Use tables to compare approaches, architectures, algorithms, or technologies when appropriate.
 - Include diagrams or simple illustrations when they significantly help explain a concept.
+- Draw a labeled diagram for each worked example and place it next to the walkthrough. Show the operation sequence, state changes, or dependencies that explain the result.
 - Use mathematical notation and pseudocode where necessary.
+- In worked examples, highlight operations, variables, values, and identifiers using math formatting (inline `$...$` or display `$$...$$`) or inline code (backticks). Use the same notation in the walkthrough and its diagram.
 - Highlight important definitions, distinctions, and examination takeaways.
 - Include a concise summary of the most important concepts.
 - Finish with **15–25 exam-style questions and model answers** covering the material.

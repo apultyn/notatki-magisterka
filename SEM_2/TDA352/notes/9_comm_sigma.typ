@@ -4,18 +4,25 @@
 
 - like a letter, we have a message that was commited to
 - nobody can read the message and author can't change what he commited to
+- *hiding* - message can't be read before opening the envelope
+- *binding* - once the envelope is passed, sender can't change the message
 - *Definition*:
   - two algorithms:
     - *Commit* - takes message, sample $r$ and send $c = "Com"(m, r)$
     - *Open* - send $(m, r)$, receiver accepts message only if $c = "Com"(m, r)$
-  - $c$ is randomized
+  - commit uses random parameter from randomness space $cal(R)$
 - security game for hiding:
   - same as IND-CPA, with $"Com"$ in place of $E$
+  - commitment scheme is:
+    - *computationally hiding* - if for every efficient adversary $cal(A), |Pr[cal(A) "wins"]  - 1/2| lt.eq "negl"(lambda)$
+    - *perfectly hiding* - if $Pr[cal(A) "wins"] = 1/2$, unbounded
 - security game for binding:
   - adversary sends two messages with two random parameters
   - adversary wins if messages are not equal while commitments are
   - with perfect binding, adversary can't win, even unbounded
 - no scheme is both perfectly hiding and binding
+  - when scheme is perfectly binding, each $c$ opens to exactly one $m$, and unbounded receiver can check all the message space and find $"Com"(m, r) = c$, so it's not hiding
+  - when scheme is perfectly hiding, $c$ reveals nothing about $m$, so it opens to any other message $m'$
 
 == Pedersen commitments
 
@@ -86,4 +93,3 @@
     - verifier accepts if $g^z = a dot.c X^e$
 - special soundess
   - there is an efficient algorithm $"Ext"$ (the *extractor*) that given two accepting transcripts $(a, e, z)$ and $(a, e', z')$ with the same $a$ and $e eq.not e'$, outputs a witness $w$ with $(x, w) in R$
-  

@@ -89,3 +89,42 @@
 - it takes a chain key $"ck"^((x, 0))$, runs KDF on it ($"KDF"_2$)
 - it outputs a message key $k^((x, 0))$ to encrypt a message at $(x, 0)$ and chain key $"ck"^((x, 1))$, which in turn will be used as input for next symmetric ratchet (if sender keeps producing messages before receiving a reply)
 - if receiver replies, $y arrow.l 0$ and $x arrow.l x + 1$, triggering both ratchets once again
+
+== Signal protocol
+
+- 3 steps:
+  - one-time user registration - run once in the lifetime of a user in system
+  - new-session initialization - run once per new session
+  - double ratchet mechanism - run every time user replies to the message
+
+=== Keys
+
+- again 3 keys:
+  - identity key - long term
+  - mid-term key
+  - several one-time use keys
+#image("/assets/image-18.png")
+
+=== User registration
+
+- user uploads:
+  - unique identifier (e.g phone number)
+  - several one-time public keys ${"otpk"_U^((i))}_(i=1)^N$
+  - long-term identifty public key $"idpk"_U$
+  - mid-term public key $"mtpk"_U$
+
+=== Session initialization (X3DH handshake)
+
+- Alice wants a session with Bob
+- Alice sends to the server Bob's identifier (phone number)
+- server answers with Bob's identity, mid-term and one-time public keys
+- server deletes the returned one-time keys so there is no reuse
+- Alice generates ephemeral key pair and with her identity secret keys computes:
+  $
+    "ms"_(A B) = "mtpk"_B^("idsk"_A) parallel "idpk"_B^("esk"_A) parallel "mtpk"_B^("esk"_A) parallel "otpk"_B^("esk"_A)
+  $
+- it is put through $"KDF"$
+- Bob retrieves master secret through:
+  $
+    "ms"_(A B) = "idpk"_A^("mtsk"_B) parallel "epk"_A^("idsk"_B) parallel "epk"_A^("mtsk"_B) parallel "epk"_A^("otsk"_B)
+  $
