@@ -97,9 +97,22 @@
   - in key exchange both parties contribute equally to the key, interactive
   - in KEM only one side decides the key
 - *lattice* - regular grid of points extending through many dimenshions (krata in Polish)
+  - example for 2 dimenshions:
+    $
+      L = {a v_1 + b v_2 : a, b in bb(Z)}
+    $
+  - or in matrix form:
+    $
+      A = (v_1 | v_2) = mat(a_(11), a_(12); a_(21), a_(22)k)
+    $
+  - for large matrixes (e.g $n = 768$), there is no efficient way of finding the lattice point closest to a given point (even quantum)
   - LWE problem - _Learning With Errors_
   - adding noise to the membership algorithm (you are close to lattice's node but not directly in it):
     $
-      A dot.c s + epsilon = t
+      b = A dot.c s + epsilon mod q
     $
     - $A$ - uniform, known matrix
+    - $s$ - secret
+    - $e$ - random noise
+  - example: #image("/assets/image-19.png")
+  - without noise, adversary could just use Gaussian elimination or find the inverse of matrix $A$

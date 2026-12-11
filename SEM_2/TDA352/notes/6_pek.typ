@@ -271,5 +271,26 @@
 - finite fields $(bb(Z)_p, +, x)$
 - addition and multiplication
 - elliptic curve: $ y^2 = x^3 + a x + b $
-- 7 solutions: $ E(bb(F)_p) = {(x, y): y^2 = a x + b mod p} union {infinity} $
+- the set of 7 solutions form a group: $ E(bb(F)_p) = {(x, y): y^2 = a x + b mod p} union {infinity} $
 - $P, Q in E(bb(F)_p)$
+
+== ECDSA
+
+- digital signature using elliptic curves
+- shorter keys and better security than RSA
+- $"KeyGen"(1^n)$:
+  - sample $d limits(arrow.l.long)^\$ [0, dots, n - 1]$
+  - $"sk" = d$
+  - $"pk" = Q = d star G$
+- $"Sign"("sk", m)$:
+  - sample $k limits(arrow.l.long)^\$ [0, dots, n - 1]$
+  - $R = k star G$ - where $R$ is a random point on the elliptic curve since it's computed as generator $G$ multiplied by random number $k$
+  - $r = R_x mod n$
+  - $z = "sha256"(m)$
+  - $s = "inv"(k) star (z + d star r) mod n$
+  - $"sgn" = (r, s)$
+- $"Verify"("pk", m, "sgn")$:
+  - $z = "sha256"(m)$
+  - $T = [z star "inv"(s) mod n] star G$
+  - $P = ["inf"(s) star r mod n] star Q$
+  - if $R = t + p$ return 1, otherwise 0

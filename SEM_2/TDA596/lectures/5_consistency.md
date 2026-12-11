@@ -14,6 +14,10 @@
 - **history** - records operations, their processes and values read:
 	- $W_i(x, a)$ - write operation, store value $a$ at item $x$ by process $i$
 	- $R_i(x, b)$- read operation, returns value $b$ to process $i$
+- message delivery and data-store order:
+	- total message order - all receivers must receive messages in the same order, may not be in the order they were sent
+	- per-sender FIFO - messages sent by the same sender must be delivered in the same order as they've been sent
+	- causal message order - deliver each dependency before delivering a dependent message
 - **sequential consistency** - one comming serial ordering to differentiate two valid executions:
 	- two processes write the data to the same place
 	- depending on when two readers read, you can get different results
@@ -33,6 +37,9 @@
 ### Continuous consistency
 - **continuous consistency** - puts bounds on how far the replicas can diverge
 - **consistency unit/conit** - chosen unit of consistency measurement
+	- numerical deviation - at replica A, how many updates at other replicas are not seen by A
+	- order deviation - for replica A, how many local updates are not propagated to other replicas
+	- staleness deviation - for replica A, how long has it been since updates were propagated
 ## Client-centric consistency
 - **session guarantee** - specification, which dependencies are preserved for a client
 	- to exclude the possibility of client making changes, connecting to different replica and him not seing his own changes
@@ -48,3 +55,7 @@
 	- in each round evaluate the combined cost of S plus each unused site
 	- add the site minimising the new total and update each group's best cost
 	- problem - earlier selections remain fixed so solution may not be optimal
+- initiator of a replica
+	- permanent - data store's standing set of copies, slow changes of deployment
+	- server-initiated - origin directs secondary servers to hold selected objects
+	- client-initiated - client or proxy caches data
